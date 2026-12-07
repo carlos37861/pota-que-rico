@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cevichería ¡Pota, qué rico!</title>
-<meta name="claude:search" content="Página web de una cevichería con delivery nocturno llamada Cevichería ¡Pota, qué rico!. Muestra fotos de ceviche y chicharrón de pota, presenta al cocinero especialista en ceviches y da un número de WhatsApp para hacer pedidos. Tiene estilo de afiche marino, con olas animadas, limones y ajíes flotando.">
+<meta name="claude:search" content="Página web de una cevichería con delivery nocturno llamada Cevichería ¡Pota, qué rico!. Muestra fotos de ceviche y chicharrón de pota, con el cevichero junto al plato principal; presenta al cocinero especialista en ceviches y da un número de WhatsApp para hacer pedidos. Tiene estilo de afiche marino, con olas animadas, limones y ajíes flotando.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -59,13 +59,19 @@ a{color:inherit}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
 .plate{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
 .plate .rim{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 60%,#dfeef3 61%,#fff 70%);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 -8px 18px rgba(0,0,0,.12);animation:spin 60s linear infinite}
-.plate img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 0 4px #fff}
+.plate>img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 0 4px #fff}
 .float{position:absolute;font-size:clamp(30px,5vw,52px);animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
-.f1{top:-2%;left:4%}.f2{top:10%;right:-2%;animation-delay:-1.3s}.f3{bottom:4%;left:-3%;animation-delay:-2.1s}.f4{bottom:-2%;right:12%;animation-delay:-.6s}
+.f1{top:-2%;left:4%}.f2{top:10%;right:-2%;animation-delay:-1.3s}.f3{top:42%;left:-6%;animation-delay:-2.1s}.f4{bottom:-2%;right:12%;animation-delay:-.6s}
 .drop{position:absolute;width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(255,255,255,.55);animation:fall 5s linear infinite}
 .waves{position:absolute;left:0;right:0;bottom:-1px;height:120px}
 .waves svg{position:absolute;bottom:0;width:200%;height:100%}
 .w1{animation:wave 14s linear infinite;opacity:.35}.w2{animation:wave 9s linear infinite reverse;opacity:.6}.w3{animation:wave 18s linear infinite}
+.chefpop{position:absolute;z-index:3;left:-4%;bottom:-6%;width:clamp(120px,34%,180px);text-decoration:none;color:var(--deep);text-align:center;animation:pop .9s cubic-bezier(.3,1.6,.5,1) .4s both}
+.chefpop img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:6px solid var(--lime);box-shadow:0 14px 30px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite;transition:transform .3s}
+.chefpop:hover img{transform:scale(1.06) rotate(-3deg)}
+.chefpop span{display:inline-block;margin-top:-14px;position:relative;background:var(--lime);font-family:"Lilita One",sans-serif;font-size:clamp(14px,1.6vw,17px);padding:5px 12px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 6px 12px rgba(0,0,0,.3);white-space:nowrap}
+.chefpop:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:12px}
+@keyframes pop{from{opacity:0;transform:scale(.3) translateY(30px)}to{opacity:1;transform:none}}
 @keyframes wave{to{transform:translateX(-50%)}}
 @keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -84,6 +90,7 @@ a{color:inherit}
     <div class="plate" aria-label="Ceviche con chicharrón, camote, choclo y cancha">
       <div class="rim"></div>
       <img src="ceviche.jpg" alt="Ceviche con chicharrón, camote, choclo y cancha">
+      <a class="chefpop" href="#cevichero" aria-label="Conoce a Stevens, el cevichero"><img src="stevens.jpg" alt="Stevens, el cevichero"><span>Lo prepara Stevens</span></a>
       <span class="float f1" aria-hidden="true">🍋</span>
       <span class="float f2" aria-hidden="true">🌶️</span>
       <span class="float f3" aria-hidden="true">🧅</span>
