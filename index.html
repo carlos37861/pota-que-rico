@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pota que Rico</title>
+<meta name="claude:search" content="Página web de una cevichería con delivery nocturno llamada Pota que Rico. Muestra fotos de ceviche y chicharrón de pota, presenta al cocinero especialista en ceviches y da un número de WhatsApp para hacer pedidos. Tiene estilo de afiche marino, con olas animadas, limones y ajíes flotando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE: criollo, alegre, de barrio y de mar; habla como el cevichero de confianza.
+   IDEA: un letrero pintado de cevichería frente al mar, de noche, con olas que se mueven.
+   PICTURE: el plato de ceviche grande dentro de un "plato" circular, con limones, ajíes y gotas de leche de tigre flotando.
+   COLOUR and TYPE: mar profundo #0b3550 dominante, espuma blanca de apoyo, ají rojo #ef4a2f de acento; Lilita One + Nunito.
+   LAYOUT: navegación, portada con plato, carta en carrusel, el cevichero, delivery nocturno, pie. */
+:root{color-scheme:light dark;--sea:#0b3550;--deep:#072436;--foam:#f6fbfc;--aji:#ef4a2f;--lime:#c6e04a;--sand:#ffe7b8;--bg:light-dark(#f6fbfc,#061b29);--ink:light-dark(#0b2b3f,#eaf5f8);--card:light-dark(#ffffff,#0d3047);--muted:light-dark(#4b6676,#a9c3cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--aji);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 8px 0 #b02e18;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 5px 0 #b02e18}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Lilita One",sans-serif;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--lime)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.links a{text-decoration:none;padding:10px 2px;opacity:.9}
+.links a:hover{opacity:1;color:var(--lime)}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#inicio">🍋 Pota <span>que Rico</span></a>
+  <div class="links"><a href="#carta">La carta</a><a href="#cevichero">El cevichero</a><a href="#delivery">Delivery</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 20%,#155a80 0%,var(--sea) 45%,var(--deep) 100%);color:#fff;overflow:hidden;padding-bottom:120px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(56px,9vw,112px);letter-spacing:.5px;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.hero h1 em{font-style:normal;color:var(--lime);display:block}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:34ch;color:#d8eef6;margin:18px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.plate{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
+.plate .rim{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 60%,#dfeef3 61%,#fff 70%);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 -8px 18px rgba(0,0,0,.12);animation:spin 60s linear infinite}
+.plate img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 0 4px #fff}
+.float{position:absolute;font-size:clamp(30px,5vw,52px);animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.f1{top:-2%;left:4%}.f2{top:10%;right:-2%;animation-delay:-1.3s}.f3{bottom:4%;left:-3%;animation-delay:-2.1s}.f4{bottom:-2%;right:12%;animation-delay:-.6s}
+.drop{position:absolute;width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(255,255,255,.55);animation:fall 5s linear infinite}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:120px}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%}
+.w1{animation:wave 14s linear infinite;opacity:.35}.w2{animation:wave 9s linear infinite reverse;opacity:.6}.w3{animation:wave 18s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{0%{transform:translateY(-40px);opacity:0}15%{opacity:1}100%{transform:translateY(520px);opacity:0}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.plate{max-width:380px}}
+</style>
+<header class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>¡Pota, <em>qué rico!</em></h1>
+      <p>Ceviche fresquito, leche de tigre bien bravaza y chicharrón de pota crocante. Hecho al toque, como en la playa, y te lo llevamos hasta de noche.</p>
+      <a class="btn" href="https://wa.me/51961491851?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Pota%20que%20Rico" target="_blank" rel="noopener">Pide por WhatsApp · 961 491 851</a>
+      <div class="chips"><span class="chip">🛵 Delivery</span><span class="chip">🌙 Atención nocturna</span><span class="chip">🐟 Pescado del día</span></div>
+    </div>
+    <div class="plate" aria-label="Ceviche con chicharrón, camote, choclo y cancha">
+      <div class="rim"></div>
+      <img src="ceviche.jpg" alt="Ceviche con chicharrón, camote, choclo y cancha">
+      <span class="float f1" aria-hidden="true">🍋</span>
+      <span class="float f2" aria-hidden="true">🌶️</span>
+      <span class="float f3" aria-hidden="true">🧅</span>
+      <span class="float f4" aria-hidden="true">🍋</span>
+      <div id="drops" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V120 H0Z" fill="#7cc6dd"/></svg>
+    <svg class="w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 75 Q150 40 300 75 T600 75 T900 75 T1200 75 T1500 75 T1800 75 T2100 75 T2400 75 V120 H0Z" fill="#bfe6f0"/></svg>
+    <svg class="w3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 90 Q150 62 300 90 T600 90 T900 90 T1200 90 T1500 90 T1800 90 T2100 90 T2400 90 V120 H0Z" style="fill:var(--bg)"/></svg>
+  </div>
+</header>
+
+<style>
+.carta .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.carta .head p{color:var(--muted);max-width:46ch;margin:8px 0 0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--aji);border-color:var(--aji);color:#fff}
+.arrows button:focus-visible{outline:3px solid var(--aji);outline-offset:3px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.dish{flex:0 0 clamp(260px,32%,380px);scroll-snap-align:start;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(7,36,54,.15)}
+.dish .ph{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--sea),#1b7aa3);display:grid;place-items:center;font-size:72px}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover img{transform:scale(1.08) rotate(-1deg)}
+.dish .tx{padding:18px 20px 22px}
+.dish h3{font-size:26px;color:var(--aji)}
+.dish p{margin:6px 0 0;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
+<section class="band carta" id="carta">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>La carta del puerto</h2><p>Todo se prepara al momento, con limón recién exprimido y pescado fresco del día.</p></div>
+      <div class="arrows"><button id="prev" aria-label="Plato anterior">←</button><button id="next" aria-label="Plato siguiente">→</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Platos de la carta"></div>
+    <p class="note">Carta referencial: pregunta por WhatsApp los platos y precios del día.</p>
+  </div>
+</section>
+
+<style>
+.chef{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+.chef .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.frame{position:relative;max-width:440px;margin:0 auto;width:100%}
+.frame img{border-radius:28px;width:100%;aspect-ratio:1;object-fit:cover;position:relative;z-index:1;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.frame::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border-radius:28px;background:var(--aji);transform:rotate(-4deg)}
+.badge{position:absolute;z-index:2;right:-10px;bottom:22px;background:var(--lime);color:var(--deep);font-family:"Lilita One",sans-serif;font-size:20px;padding:10px 18px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.chef .kicker{color:var(--lime);font-weight:800;margin:0 0 8px}
+.chef p{color:#d8eef6;max-width:52ch}
+.chef ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.chef li{display:flex;gap:12px;align-items:flex-start}
+.chef li b{color:var(--sand)}
+@media(max-width:760px){.chef .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band chef" id="cevichero">
+  <div class="wrap">
+    <div class="frame reveal"><img src="stevens.jpg" alt="Stevens, el cevichero de Pota que Rico"><span class="badge">Maestro cevichero</span></div>
+    <div class="reveal">
+      <p class="kicker">Con ustedes, el que manda en la cocina</p>
+      <h2>Stevens, experto en ceviches</h2>
+      <p>Stevens es el corazón de Pota que Rico. Su ceviche lleva su sello: el corte justo del pescado, el limón en su punto y una leche de tigre que levanta a cualquiera.</p>
+      <ul>
+        <li>🔪 <span><b>Corte al momento:</b> nada se prepara antes, todo sale fresco.</span></li>
+        <li>🍋 <span><b>Leche de tigre de la casa:</b> la receta de Stevens.</span></li>
+        <li>🔥 <span><b>Chicharrón crocante:</b> pota dorada por fuera y suavecita por dentro.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.deliv{background:linear-gradient(180deg,var(--deep),#020d15);color:#fff;text-align:center;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.moon{font-size:64px;display:inline-block;animation:bob 5s ease-in-out infinite}
+.deliv h2{font-size:clamp(36px,6vw,60px);margin:10px 0}
+.deliv p{color:#cfe3ec;max-width:48ch;margin:0 auto 26px}
+.moto{position:relative;height:60px;margin:26px auto 0;max-width:900px;border-bottom:2px dashed rgba(255,255,255,.3)}
+.moto span{position:absolute;bottom:4px;font-size:40px;animation:ride 8s linear infinite}
+@keyframes ride{from{left:-60px}to{left:100%}}
+.phone{font-family:"Lilita One",sans-serif;font-size:clamp(34px,6vw,56px);color:var(--lime);margin:6px 0 20px;letter-spacing:1px;white-space:nowrap}
+</style>
+<section class="band deliv" id="delivery">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap reveal" style="position:relative">
+    <span class="moon" aria-hidden="true">🌙</span>
+    <h2>Delivery, también de noche</h2>
+    <p>¿Antojo a medianoche? Tranquilo, causa. Escríbenos por WhatsApp o llámanos, haz tu pedido y te lo llevamos calientito… bueno, fresquito.</p>
+    <div class="phone">961 491 851</div>
+    <a class="btn" href="https://wa.me/51961491851?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Pota%20que%20Rico" target="_blank" rel="noopener">Hacer mi pedido por WhatsApp</a>
+    <div class="moto" aria-hidden="true"><span>🛵</span></div>
+  </div>
+</section>
+
+<style>
+footer{background:#020d15;color:#9fbccb;text-align:center;padding:26px 16px;font-size:15px}
+footer b{color:#fff;font-family:"Lilita One",sans-serif;font-weight:400;font-size:20px}
+</style>
+<footer><b>Pota que Rico</b><br>Ceviches y más · Delivery nocturno · Pedidos al 961 491 851</footer>
+
+<script>
+{
+const dishes=[
+ {img:'ceviche.jpg',t:'Ceviche con chicharrón',d:'Pescado fresco en leche de tigre, con chicharrón crocante, camote, choclo y cancha.'},
+ {img:'chicharron.jpg',t:'Chicharrón de pota',d:'Pota dorada y crocante, con yuca frita y sarsa criolla.'},
+ {e:'🐟',t:'Ceviche clásico',d:'El de toda la vida: pescado, limón, ají limo y cebolla roja.'},
+ {e:'🦐',t:'Ceviche mixto',d:'Pescado con mariscos, para los que quieren de todo.'},
+ {e:'🥛',t:'Leche de tigre',d:'El levantamuertos de la casa, bien cargadito.'}
+];
+const track=document.getElementById('track');
+track.innerHTML=dishes.map(x=>`<article class="dish"><div class="ph">${x.img?`<img src="${x.img}" alt="${x.t}" loading="lazy">`:`<span aria-hidden="true">${x.e}</span>`}</div><div class="tx"><h3>${x.t}</h3><p>${x.d}</p></div></article>`).join('');
+const step=d=>{const c=track.querySelector('.dish');const w=c?c.getBoundingClientRect().width+20:300;track.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const drops=document.getElementById('drops');
+drops.innerHTML=Array.from({length:7},(_,i)=>`<span class="drop" style="left:${10+i*12}%;top:0;animation-delay:${(i*0.7).toFixed(1)}s"></span>`).join('');
+const stars=document.getElementById('stars');
+stars.innerHTML=Array.from({length:40},()=>`<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s"></span>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
