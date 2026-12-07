@@ -1,6 +1,6 @@
-# Pota que Rico
+# Cevichería ¡Pota, qué rico!
 
-Pagina web estatica de la cevicheria Pota que Rico: ceviches, el cevichero Stevens y delivery nocturno.
+Pagina web estatica de la Cevichería ¡Pota, qué rico!: ceviches, el cevichero Stevens y delivery nocturno.
 
 Pedidos por WhatsApp: 961 491 851
 
