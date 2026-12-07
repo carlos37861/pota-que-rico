@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cevichería ¡Pota, qué rico!</title>
-<meta name="claude:search" content="Página web de una cevichería con delivery nocturno llamada Cevichería ¡Pota, qué rico!. Muestra fotos de ceviche y chicharrón de pota, con el cevichero junto al plato principal; presenta al cocinero especialista en ceviches y da un número de WhatsApp para hacer pedidos. Tiene estilo de afiche marino, con olas animadas, limones y ajíes flotando.">
+<meta name="claude:search" content="Página web de una cevichería con delivery nocturno llamada Cevichería ¡Pota, qué rico!. Muestra fotos de ceviche y chicharrón de pota, con el cevichero junto al plato principal; presenta al cocinero especialista en ceviches y da un número de WhatsApp para hacer pedidos, con un botón flotante de WhatsApp siempre visible. Tiene estilo de afiche marino, con olas animadas, limones y ajíes flotando.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -193,6 +193,23 @@ footer{background:#020d15;color:#9fbccb;text-align:center;padding:26px 16px;font
 footer b{color:#fff;font-family:"Lilita One",sans-serif;font-weight:400;font-size:20px}
 </style>
 <footer><b>Cevichería ¡Pota, qué rico!</b><br>Ceviches y más · Delivery nocturno · Pedidos al 961 491 851</footer>
+
+<style>
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wa .ic{width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative;transition:transform .2s}
+.wa .ic::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:ping 2s ease-out infinite;z-index:-1}
+.wa svg{width:34px;height:34px;fill:#fff}
+.wa .lbl{background:#fff;color:#0b2b3f;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap;opacity:0;transform:translateX(10px);transition:opacity .25s,transform .25s;pointer-events:none}
+.wa:hover .ic,.wa:focus-visible .ic{transform:scale(1.08)}
+.wa:hover .lbl,.wa:focus-visible .lbl{opacity:1;transform:none}
+.wa:focus-visible{outline:none}.wa:focus-visible .ic{outline:3px solid #fff;outline-offset:3px}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+@media(max-width:600px){.wa .lbl{display:none}}
+</style>
+<a class="wa" href="https://wa.me/51961491851?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20Cevicher%C3%ADa%20Pota%20qu%C3%A9%20rico" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp al 961 491 851">
+  <span class="lbl">¡Pide por WhatsApp!</span>
+  <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.5-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.5 16 26.5zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span>
+</a>
 
 <script>
 {
